@@ -43,6 +43,19 @@
         }
     </style>
 <!--ga4-tag--><script async src="https://www.googletagmanager.com/gtag/js?id=G-L1XT21CQ2M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-L1XT21CQ2M");</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114364076', 'ym');
+
+    ym(114364076, 'init', {webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114364076" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
     <div class="container">
@@ -144,6 +157,33 @@
             </section>
         </article>
 
+        <!--svt-offer-->
+<style>
+.svt-offer{background:linear-gradient(135deg,#0f2b3d 0%,#14425c 100%);color:#fff;border-radius:14px;padding:26px 24px;margin:32px 0 8px;font-family:inherit}
+.svt-offer h3{margin:0 0 10px;font-size:21px;line-height:1.3;color:#fff}
+.svt-offer p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:#d6e4ee}
+.svt-offer .svt-anchor{background:rgba(255,255,255,.08);border-left:3px solid #f2a541;padding:12px 14px;border-radius:6px;font-size:15px;margin:0 0 16px;color:#e8f1f6}
+.svt-offer ul{margin:0 0 18px;padding-left:20px;color:#d6e4ee;font-size:15px;line-height:1.6}
+.svt-offer .svt-btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.svt-offer a.svt-btn{display:inline-block;background:#f2a541;color:#182430 !important;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:9px;font-size:16px}
+.svt-offer a.svt-btn2{background:transparent;border:2px solid #6f96ad;color:#d6e4ee !important;font-weight:600;padding:11px 20px}
+.svt-offer .svt-note{font-size:13px;color:#9fb8c8;margin:0;line-height:1.5}
+</style>
+<div class="svt-offer">
+  <h3>Тот же контроль — но с готовыми документами</h3>
+  <div class="svt-anchor">Один выезд инженера-технадзора — от 5 000 ₽. Акт осмотра со ссылками на нормативы — 3 000 ₽, претензия — 5 000 ₽. Комплект «Свой технадзор» — <b>750 ₽</b> за все 8 этапов, 9 шаблонов и генератор претензии.</div>
+  <ul>
+    <li>Персональный план под ваш объект — что проверять на каждом этапе</li>
+    <li>Бот ведёт приёмку по пунктам, собирает дефектную ведомость и претензию</li>
+    <li>Если всё в порядке — тоже результат: акт с фото и датой, платите бригаде без спора</li>
+  </ul>
+  <div class="svt-btns">
+    <a class="svt-btn" href="https://auth.robokassa.ru/merchant/Invoice/KffHBPBZm0-1Zrts_XIdyA" target="_blank" rel="noopener">Купить комплект — 750 ₽</a>
+    <a class="svt-btn svt-btn2" href="https://t.me/svoy_tehnadzor_bot" target="_blank" rel="noopener">Открыть бота, посмотреть бесплатно</a>
+  </div>
+  <p class="svt-note">Оплата картой или СБП через Robokassa, чек приходит сразу. ИНН 771911783104 (самозанятый), оферта на сайте, 5 дней на возврат, если не пригодится.</p>
+</div>
+
         <footer>
             <p>← <a href="/svoy-tehnadzor/articles/">Все материалы</a> | <a href="/svoy-tehnadzor/">На главную</a></p>
             <p style="margin-top: 16px;">© Свой технадзор, 2026. Материалы основаны на 40-летнем опыте строительного контроля.</p>
@@ -151,5 +191,32 @@
 </footer>
     </div>
 <!--svt-analytics-hit--><script src="https://rodgermin10-design.github.io/svoy-tehnadzor/svt-hit.js"></script>
+<!--svt-events-->
+<script>
+(function(){
+  if (typeof gtag !== 'function') return;
+  function send(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('robokassa') !== -1) {
+      send('buy_click', {price: h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 ? 3200 : 750, page: location.pathname});
+    } else if (h.indexOf('t.me/svoy_tehnadzor_bot') !== -1) {
+      send('bot_click', {page: location.pathname});
+    }
+  }, true);
+  var offer = document.querySelector('.svt-offer');
+  if (offer && 'IntersectionObserver' in window) {
+    var seen = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && !seen) { seen = true; send('offer_view', {page: location.pathname}); io.disconnect(); }
+      });
+    }, {threshold: 0.5});
+    io.observe(offer);
+  }
+})();
+</script>
 </body>
 </html>
