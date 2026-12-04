@@ -138,5 +138,32 @@
 
 <!--svt-analytics-hit--><script>(function(){try{var d=document,s=d.createElement("script");var q=new URLSearchParams(location.search);var img=new Image();img.referrerPolicy="no-referrer-when-downgrade";img.src="https://urls-recommended-generally-chairs.trycloudflare.com/hit?p="+encodeURIComponent(location.pathname)+"&r="+encodeURIComponent(d.referrer||"")+"&us="+encodeURIComponent(q.get("utm_source")||"")+"&um="+encodeURIComponent(q.get("utm_medium")||"")+"&uc="+encodeURIComponent(q.get("utm_campaign")||"")+"&un="+encodeURIComponent(q.get("utm_content")||"")+"&t="+Date.now();}catch(e){}})();</script>
 <a href="/svoy-tehnadzor/vse-stati.html">Все статьи</a>
+<!--svt-events-->
+<script>
+(function(){
+  if (typeof gtag !== 'function') return;
+  function send(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest ? ev.target.closest('a') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('robokassa') !== -1) {
+      send('buy_click', {price: h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 ? 3200 : 750, page: location.pathname});
+    } else if (h.indexOf('t.me/svoy_tehnadzor_bot') !== -1) {
+      send('bot_click', {page: location.pathname});
+    }
+  }, true);
+  var offer = document.querySelector('.svt-offer');
+  if (offer && 'IntersectionObserver' in window) {
+    var seen = false;
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && !seen) { seen = true; send('offer_view', {page: location.pathname}); io.disconnect(); }
+      });
+    }, {threshold: 0.5});
+    io.observe(offer);
+  }
+})();
+</script>
 </body>
 </html>
