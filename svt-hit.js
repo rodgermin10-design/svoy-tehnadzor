@@ -2,7 +2,7 @@
    On tunnel restart only this file changes - site pages never embed the URL. */
 (function () {
   try {
-    var HIT_BASE = "https://urls-recommended-generally-chairs.trycloudflare.com";
+    var HIT_BASE = "https://stat.svoy-tehnadzor.ru";
     var q = new URLSearchParams(location.search);
     var img = new Image();
     img.referrerPolicy = "no-referrer-when-downgrade";
