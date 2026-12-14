@@ -582,6 +582,42 @@
 
       </div>
 
+<!--svt-video-strip-->
+<div class="svt-vstrip">
+  <div class="svt-vwrap">
+    <div class="svt-vhead">
+      <h2>Видео с реальных приёмок</h2>
+      <a href="/video/">Все ролики →</a>
+    </div>
+    <div class="svt-vgrid">
+      <a class="svt-vcard" href="/video/">
+        <img src="/video/reels/zaliv.jpg" alt="Залив на почти готовом ремонте" loading="lazy">
+        <span>Залив на готовом ремонте: переделка полов — 346 000 ₽</span>
+      </a>
+      <a class="svt-vcard" href="/video/">
+        <img src="/video/reels/vyklyuchatel.jpg" alt="Выключатель, который включается вверх" loading="lazy">
+        <span>Выключатель вверх: мелочь, которая выдаёт всю электрику</span>
+      </a>
+      <a class="svt-vcard" href="/video/">
+        <img src="/video/reels/plitka.jpg" alt="Плитка: затирка и пустоты" loading="lazy">
+        <span>Плитка: затирка, герметик и простукивание на пустоты</span>
+      </a>
+    </div>
+  </div>
+</div>
+<style>
+.svt-vstrip{background:#0f2a43;padding:42px 0;font-family:inherit}
+.svt-vwrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.svt-vhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.svt-vhead h2{color:#fff;font-size:24px;margin:0;line-height:1.25}
+.svt-vhead a{color:#f2a541;font-size:15px;text-decoration:none}
+.svt-vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.svt-vcard{display:block;text-decoration:none;background:#132f4a;border-radius:12px;overflow:hidden;border:1px solid rgba(242,165,65,.25)}
+.svt-vcard img{width:100%;display:block;aspect-ratio:9/16;object-fit:cover}
+.svt-vcard span{display:block;color:#d6e4ee;font-size:14px;line-height:1.45;padding:12px 14px 14px}
+.svt-vcard:hover{border-color:#f2a541}
+</style>
+
 <!--svt-cases-->
 <style>
 .svt-cases{padding:44px 0;background:#f4f8fb;font-family:inherit}
