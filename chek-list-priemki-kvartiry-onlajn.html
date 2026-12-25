@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чек-лист приёмки квартиры онлайн: 25 пунктов с прогрессом и печатью — Свой технадзор</title>
+<meta name="description" content="Интерактивный чек-лист приёмки ремонта квартиры: 25 пунктов по 5 разделам, статусы «Ок / Дефект», прогресс, автосписок дефектов для бригады, сохранение в браузере, печать и PDF. Бесплатно.">
+<link rel="canonical" href="https://svoy-tehnadzor.ru/chek-list-priemki-kvartiry-onlajn.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Чек-лист приёмки квартиры онлайн: 25 пунктов — Свой технадзор">
+<meta property="og:description" content="Интерактивный чек-лист приёмки ремонта квартиры: 25 пунктов по 5 разделам, статусы «Ок / Дефект», прогресс, автосписок дефектов для бригады, сохранение в браузере, печать и PDF. Бесплатно.">
+<meta property="og:url" content="https://svoy-tehnadzor.ru/chek-list-priemki-kvartiry-onlajn.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Чек-лист приёмки квартиры онлайн: 25 пунктов с прогрессом и печатью", "url": "https://svoy-tehnadzor.ru/chek-list-priemki-kvartiry-onlajn.html", "applicationCategory": "UtilityApplication", "operatingSystem": "All", "description": "Интерактивный чек-лист приёмки ремонта квартиры: 25 пунктов по 5 разделам, статусы «Ок / Дефект», прогресс, автосписок дефектов для бригады, сохранение в браузере, печать и PDF. Бесплатно.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB"}, "author": {"@type": "Person", "name": "Константин Молчанов", "jobTitle": "Инженер-строитель, стаж 37 лет", "email": "mailto:rodgermin@mail.ru"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сохраняются ли мои отметки в чек-листе?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Отметки, статусы и заметки сохраняются в памяти вашего браузера (localStorage) на этом устройстве и остаются после закрытия страницы. Кнопка «Сбросить отметки» очищает их."}}, {"@type": "Question", "name": "Как передать список дефектов бригаде?", "acceptedAnswer": {"@type": "Answer", "text": "Отметьте пункты статусом «Дефект» — внизу страницы автоматически соберётся список дефектов. Нажмите «Скопировать текст для замечаний бригаде» и вставьте его в мессенджер или приложите к акту."}}, {"@type": "Question", "name": "Можно ли распечатать чек-лист или сохранить в PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Нажмите «Распечатать / сохранить в PDF» — страница переключится в печатный вид со статусами пунктов и списком дефектов, а в диалоге печати можно выбрать «Сохранить как PDF»."}}, {"@type": "Question", "name": "Что делать, если найдено много дефектов?", "acceptedAnswer": {"@type": "Answer", "text": "Зафиксируйте каждый дефект на фото, внесите его в ведомость замечаний и не подписывайте акт без перечня дефектов. Полный комплект «Ремонт квартиры» за 750 ₽ включает 8 этапов контроля, 9 шаблонов актов и генератор претензии в боте @svoy_tehnadzor_bot."}}]}</script>
+<style>
+  :root{--navy:#0f2a43;--navy-l:#183d5f;--amber:#e8862d;--bg:#f5f7fa;--border:#d3dce6;--muted:#5a6a79;--green:#2e7d32;--red:#c62828;}
+  *{box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--bg);color:#182430;margin:0;line-height:1.6;}
+  header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-l) 100%);color:#fff;padding:26px 0 30px;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px;}
+  nav.crumb{font-size:13.5px;color:#c6d4e2;margin-bottom:10px;}
+  nav.crumb a{color:#f5a95c;text-decoration:none;}
+  h1{font-size:29px;line-height:1.22;margin:0 0 8px;}
+  .sub{color:#d5e2ee;font-size:15.5px;max-width:760px;margin:0;}
+  .meta{font-size:13px;color:#c6d4e2;margin-top:10px;}
+  .meta a{color:#f5a95c;}
+  main.wrap{padding-bottom:54px;}
+  .progress-card{position:sticky;top:0;z-index:50;background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:20px 0 8px;box-shadow:0 2px 10px rgba(15,42,67,.08);}
+  .progress-row{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;font-weight:700;color:var(--navy);}
+  .progress-row .defs{color:var(--red);}
+  .bar{height:12px;background:#e6ecf2;border-radius:8px;overflow:hidden;margin-top:10px;}
+  .bar > div{height:100%;width:0;background:linear-gradient(90deg,var(--amber),#f5a95c);transition:width .25s;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px;}
+  .btn{border:0;border-radius:8px;padding:11px 16px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .btn-print{background:var(--navy);color:#fff;}
+  .btn-reset{background:#fff;color:var(--navy);border:1px solid var(--border);}
+  .btn-copy{background:var(--amber);color:#182430;}
+  .cl-sec{margin-top:22px;}
+  .cl-sec h2{font-size:21px;color:var(--navy);margin:0 0 10px;display:flex;align-items:center;gap:10px;}
+  .cl-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#182430;align-items:center;justify-content:center;font-size:15px;}
+  .cl-item{background:#fff;border:1px solid var(--border);border-left:5px solid #c9d4df;border-radius:10px;padding:14px 16px;margin:10px 0;}
+  .cl-item.is-ok{border-left-color:var(--green);}
+  .cl-item.is-defect{border-left-color:var(--red);background:#fff8f7;}
+  .cl-top{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;}
+  .cl-title{font-size:16px;color:var(--navy);}
+  .cl-badge{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px;background:#eef2f6;color:var(--muted);}
+  .is-ok .cl-badge{background:#e4f2e5;color:var(--green);}
+  .is-defect .cl-badge{background:#fbe3e1;color:var(--red);}
+  .cl-hint{font-size:14px;color:#3a4a5a;margin:6px 0 10px;}
+  .cl-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .st{border:1px solid var(--border);background:#f8fafc;color:var(--navy);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .st-ok[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;}
+  .st-def[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;}
+  .st-none[aria-pressed=true]{background:#dfe6ee;}
+  .cl-photo{font-size:13px;font-weight:700;color:#9a5410;background:#fff4e8;border:1px dashed var(--amber);border-radius:8px;padding:6px 10px;}
+  .cl-note{display:block;width:100%;margin-top:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:14px;font-family:inherit;}
+  .cl-print-state{display:none;}
+  .defects{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 18px;margin:28px 0;}
+  .defects h2{margin:0 0 8px;color:var(--navy);font-size:21px;}
+  .defects ol{padding-left:22px;}
+  .defects li{margin:6px 0;}
+  #copyMsg{font-size:13.5px;color:var(--green);margin-left:8px;font-weight:700;}
+  .cl-faq{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:10px 0;}
+  .cl-faq summary{font-weight:700;cursor:pointer;color:var(--navy);}
+  .cl-faq p{margin:8px 0 0;font-size:14.5px;}
+  .related{margin:28px 0;padding:18px 20px;background:#fff;border-radius:10px;border:1px solid #e3e8ee;}
+  .related h2{margin:0 0 10px;font-size:19px;color:var(--navy);}
+  .related a{color:#183d5f;}
+  footer{border-top:1px solid #e3e8ee;margin-top:34px;padding-top:16px;font-size:13px;color:var(--muted);}
+  footer a{color:var(--navy-l);}
+  .print-only{display:none;}
+  @media(max-width:600px){h1{font-size:24px;} .cl-top{flex-direction:column;gap:4px;} .st{flex:1;min-width:90px;}}
+  @media print{
+    body{background:#fff;font-size:12px;}
+    header{background:#fff !important;color:#000;padding:0;border-bottom:2px solid #0f2a43;}
+    header .sub, header .meta, nav.crumb{color:#333;}
+    .progress-card{position:static;box-shadow:none;}
+    .toolbar,.cl-actions,.cl-note,.btn-copy,#copyMsg,.svt-mbar,.svt-ladder,.related,footer,.no-print{display:none !important;}
+    .cl-item{break-inside:avoid;page-break-inside:avoid;padding:8px 10px;margin:6px 0;}
+    .cl-print-state{display:block;font-weight:700;margin-top:4px;}
+    .print-only{display:block;}
+    body{padding-bottom:0 !important;}
+    details{display:block;}
+  }
+</style>
+<!--ga4-tag--><script async src="https://www.googletagmanager.com/gtag/js?id=G-L1XT21CQ2M"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-L1XT21CQ2M");</script>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114364076', 'ym');
+    ym(114364076, 'init', {webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114364076" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="crumb"><a href="/">Свой технадзор</a> → <a href="/vse-stati.html">Все статьи</a> → Онлайн чек-лист</nav>
+    <h1>Чек-лист приёмки квартиры онлайн: 25 пунктов с прогрессом и печатью</h1>
+    <p class="sub">Отмечайте каждый пункт прямо на объекте: «Ок», «Дефект» или «не проверено». Прогресс и список дефектов считаются автоматически, отметки сохраняются в браузере, результат можно распечатать или сохранить в PDF и отправить бригаде.</p>
+    <div class="meta">Автор: Константин Молчанов, инженер-строитель (стаж 37 лет) · Обновлено: 25.12.2026 · Контакт: <a href="mailto:rodgermin@mail.ru">rodgermin@mail.ru</a></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="print-only" style="margin-top:12px"><b>Объект:</b> ______________________ &nbsp; <b>Дата:</b> ____________ &nbsp; <b>Приёмку провёл:</b> ______________________</div>
+  <div class="progress-card">
+    <div class="progress-row"><span id="progText">0 / 25 проверено</span><span class="defs" id="defText">Дефектов: 0</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" aria-label="Прогресс проверки"><div id="barFill"></div></div>
+  </div>
+  <div class="toolbar">
+    <button type="button" class="btn btn-print" id="btnPrint">🖨 Распечатать / сохранить в PDF</button>
+    <button type="button" class="btn btn-reset" id="btnReset">Сбросить отметки</button>
+  </div>
+  <p class="no-print" style="font-size:14px;color:#3a4a5a">Совет: у каждого пункта есть напоминание «Сделать фото!» — фото с рулеткой или уровнем рядом с дефектом потом проще приложить к акту и замечаниям.</p>
+
+<section class="cl-sec"><h2><span class="cl-num">1</span>Документы и сроки</h2>
+<div class="cl-item" data-id="1" data-sec="Документы и сроки">
+  <div class="cl-top"><div class="cl-title"><b>1.</b> Договор подряда и смета на руках</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Сверьте объёмы, расценки и перечень работ в договоре и смете с тем, что реально сделано. Риск: допработы, которые не согласовывали письменно.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 1">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="2" data-sec="Документы и сроки">
+  <div class="cl-top"><div class="cl-title"><b>2.</b> Согласование дополнительных работ</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Все допработы должны быть согласованы письменно до выполнения, с ценой и объёмом. Риск: итоговая сумма вырастает на 15–30%.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 2">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="3" data-sec="Документы и сроки">
+  <div class="cl-top"><div class="cl-title"><b>3.</b> Акты скрытых работ</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> На электрику, сантехнику, гидроизоляцию и стяжку должны быть акты с фото. Риск: скрытый дефект невозможно предъявить без фиксации.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 3">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="4" data-sec="Документы и сроки">
+  <div class="cl-top"><div class="cl-title"><b>4.</b> Паспорта и чеки на материалы</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте марки и производителей материалов по смете. Риск: подмена на более дешёвый аналог.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 4">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="5" data-sec="Документы и сроки">
+  <div class="cl-top"><div class="cl-title"><b>5.</b> Сроки и график этапов</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Сверьте фактические даты этапов с графиком в договоре. Риск: срыв сроков без зафиксированной просрочки.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 5">
+  <div class="cl-print-state" data-print></div>
+</div>
+</section>
+<section class="cl-sec"><h2><span class="cl-num">2</span>Электрика до закрытия стен</h2>
+<div class="cl-item" data-id="6" data-sec="Электрика до закрытия стен">
+  <div class="cl-top"><div class="cl-title"><b>6.</b> Схема разводки с фото и размерами</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Сфотографируйте трассы с рулеткой до штукатурки. Риск: повреждение кабеля при сверлении.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 6">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="7" data-sec="Электрика до закрытия стен">
+  <div class="cl-top"><div class="cl-title"><b>7.</b> Сечение кабеля и автоматы</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Розетки — обычно кабель 3×2,5 мм², освещение — 3×1,5 мм², номиналы автоматов по проекту. Риск: нагрев и пожар.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 7">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="8" data-sec="Электрика до закрытия стен">
+  <div class="cl-top"><div class="cl-title"><b>8.</b> УЗО / дифавтоматы</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте кнопкой «Тест» УЗО в мокрых зонах и на розеточных группах. Риск: поражение током при утечке.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 8">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="9" data-sec="Электрика до закрытия стен">
+  <div class="cl-top"><div class="cl-title"><b>9.</b> Расключение в коробках</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Соединения выполнены клеммами или опрессовкой, коробки доступны. Риск: скрутки греются и отгорают.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 9">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="10" data-sec="Электрика до закрытия стен">
+  <div class="cl-top"><div class="cl-title"><b>10.</b> Розетки, выключатели, заземление</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте тестером наличие напряжения и заземления, ровность установки. Риск: неработающие линии после отделки.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 10">
+  <div class="cl-print-state" data-print></div>
+</div>
+</section>
+<section class="cl-sec"><h2><span class="cl-num">3</span>Сантехника и опрессовка</h2>
+<div class="cl-item" data-id="11" data-sec="Сантехника и опрессовка">
+  <div class="cl-top"><div class="cl-title"><b>11.</b> Опрессовка труб водоснабжения</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Попросите акт опрессовки: система под давлением выше рабочего держится без падения. Риск: протечка после отделки.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 11">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="12" data-sec="Сантехника и опрессовка">
+  <div class="cl-top"><div class="cl-title"><b>12.</b> Доступ к узлам и счётчикам</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Ревизионные люки есть, краны, фильтры и счётчики доступны. Риск: вскрытие плитки при любой поломке.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 12">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="13" data-sec="Сантехника и опрессовка">
+  <div class="cl-top"><div class="cl-title"><b>13.</b> Уклоны канализации</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Уклон труб около 2–3 см на метр, без провисаний и контруклонов. Риск: засоры и запах.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 13">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="14" data-sec="Сантехника и опрессовка">
+  <div class="cl-top"><div class="cl-title"><b>14.</b> Гидроизоляция санузла</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Заход на стены 15–20 см, проклейка углов и примыканий, проба водой. Риск: залив соседей снизу.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 14">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="15" data-sec="Сантехника и опрессовка">
+  <div class="cl-top"><div class="cl-title"><b>15.</b> Коллектор и защита от протечек</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Коллектор подписан, есть краны на каждую линию, желательно датчики протечки. Риск: сложно перекрыть воду при аварии.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 15">
+  <div class="cl-print-state" data-print></div>
+</div>
+</section>
+<section class="cl-sec"><h2><span class="cl-num">4</span>Стяжка, стены, плитка</h2>
+<div class="cl-item" data-id="16" data-sec="Стяжка, стены, плитка">
+  <div class="cl-top"><div class="cl-title"><b>16.</b> Ровность стяжки</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Правило 2 м: просвет не более 2–4 мм в зависимости от покрытия. Риск: скрип и расхождение ламината.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 16">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="17" data-sec="Стяжка, стены, плитка">
+  <div class="cl-top"><div class="cl-title"><b>17.</b> Прочность и трещины стяжки</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Простучите поверхность, осмотрите трещины и отслоения у стен. Риск: разрушение стяжки под покрытием.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 17">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="18" data-sec="Стяжка, стены, плитка">
+  <div class="cl-top"><div class="cl-title"><b>18.</b> Влажность стяжки перед покрытием</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Перед укладкой покрытия стяжка должна высохнуть; проверьте плёнкой или влагомером. Риск: вздутие ламината и плесень.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 18">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="19" data-sec="Стяжка, стены, плитка">
+  <div class="cl-top"><div class="cl-title"><b>19.</b> Ровность и вертикаль стен</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Правило 2 м по вертикали, горизонтали и диагонали; простучите штукатурку. Риск: видны волны при боковом свете, отслоения.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 19">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="20" data-sec="Стяжка, стены, плитка">
+  <div class="cl-top"><div class="cl-title"><b>20.</b> Плитка: пустоты, швы, уклоны</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Простучите плитку, проверьте ровность швов и уклон к трапу. Риск: отрыв плитки, лужи в душевой.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 20">
+  <div class="cl-print-state" data-print></div>
+</div>
+</section>
+<section class="cl-sec"><h2><span class="cl-num">5</span>Окна, вентиляция, финиш</h2>
+<div class="cl-item" data-id="21" data-sec="Окна, вентиляция, финиш">
+  <div class="cl-top"><div class="cl-title"><b>21.</b> Окна: продувание и фурнитура</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте прилегание створок листом бумаги, работу ручек, откосы. Риск: сквозняки, конденсат, плесень на откосах.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 21">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="22" data-sec="Окна, вентиляция, финиш">
+  <div class="cl-top"><div class="cl-title"><b>22.</b> Вентиляция: тяга</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Приложите лист бумаги к решётке при открытом окне — лист должен держаться. Риск: духота, влажность, запахи.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 22">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="23" data-sec="Окна, вентиляция, финиш">
+  <div class="cl-top"><div class="cl-title"><b>23.</b> Двери: зазоры и работа</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте вертикальность коробки, равномерность зазоров, работу замков. Риск: перекос и самопроизвольное открывание.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 23">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="24" data-sec="Окна, вентиляция, финиш">
+  <div class="cl-top"><div class="cl-title"><b>24.</b> Финишная отделка при боковом свете</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Осмотрите стены и потолки с фонарём вдоль поверхности. Риск: полосы, пятна и стыки обоев.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 24">
+  <div class="cl-print-state" data-print></div>
+</div>
+<div class="cl-item" data-id="25" data-sec="Окна, вентиляция, финиш">
+  <div class="cl-top"><div class="cl-title"><b>25.</b> Уборка, комплектация, ключи</div><span class="cl-badge" data-badge>не проверено</span></div>
+  <div class="cl-hint"><b>Что смотреть и какой риск:</b> Проверьте комплектность фурнитуры, ключей, остатков материалов и чистоту. Риск: недоделки всплывают после оплаты.</div>
+  <div class="cl-actions">
+    <button type="button" class="st st-ok" data-st="ok" aria-pressed="false">✓ Ок</button>
+    <button type="button" class="st st-def" data-st="defect" aria-pressed="false">✕ Дефект</button>
+    <button type="button" class="st st-none" data-st="none" aria-pressed="false">Не проверено</button>
+    <span class="cl-photo">📷 Сделать фото!</span>
+  </div>
+  <input type="text" class="cl-note" maxlength="200" placeholder="Заметка: где именно и что не так (попадёт в список дефектов)" aria-label="Заметка к пункту 25">
+  <div class="cl-print-state" data-print></div>
+</div>
+</section>
+
+  <div class="defects" id="defects">
+    <h2>Найденные дефекты</h2>
+    <ol id="defList"></ol>
+    <div class="toolbar" style="margin-bottom:0">
+      <button type="button" class="btn btn-copy" id="btnCopy">Скопировать текст для замечаний бригаде</button><span id="copyMsg" role="status"></span>
+    </div>
+    <textarea id="defTextArea" readonly aria-label="Текст замечаний для бригады" style="display:none;width:100%;min-height:150px;margin-top:10px;font-family:inherit;font-size:14px;padding:10px;border:1px solid #d3dce6;border-radius:8px"></textarea>
+    <div class="print-only" id="printDefectsNote" style="margin-top:8px;font-size:12px">Текст замечаний можно скопировать на странице чек-листа: svoy-tehnadzor.ru/chek-list-priemki-kvartiry-onlajn.html</div>
+  </div>
+
+<section class="svt-ladder" style="background:#f0f4f8;border:1px solid #d3dce6;border-radius:12px;padding:22px;margin:28px 0">
+  <h2 style="margin:0 0 12px;font-size:21px;color:#0f2a43">Лестница контроля ремонта — выберите свой формат</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:14px">
+    <div style="background:#fff;border:1px solid #d3dce6;border-radius:8px;padding:14px">
+      <div style="font-size:12px;color:#6b7a89;font-weight:700;text-transform:uppercase">Шаг 1 · Бесплатно</div>
+      <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">3 чек-листа в боте</div>
+      <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">Электрика, сантехника и стяжка — проверьте первые узлы на объекте.</p>
+      <div style="font-size:13px;line-height:1.7">
+        <a href="https://t.me/svoy_tehnadzor_bot?start=free-el" target="_blank" rel="noopener">Электрика</a> ·
+        <a href="https://t.me/svoy_tehnadzor_bot?start=free-san" target="_blank" rel="noopener">Сантехника</a> ·
+        <a href="https://t.me/svoy_tehnadzor_bot?start=free-styazhka" target="_blank" rel="noopener">Стяжка</a>
+      </div>
+    </div>
+    <div style="background:#fff;border:2px solid #e8862d;border-radius:8px;padding:14px">
+      <div style="font-size:12px;color:#e8862d;font-weight:700;text-transform:uppercase">Шаг 2 · Квартира</div>
+      <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">750 ₽ разово</div>
+      <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">8 этапов ремонта квартиры, 9 шаблонов актов и генератор претензии.</p>
+      <a href="https://auth.robokassa.ru/merchant/Invoice/KffHBPBZm0-1Zrts_XIdyA" target="_blank" rel="noopener" style="display:inline-block;background:#e8862d;color:#182430;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 750 ₽</a>
+    </div>
+    <div style="background:#fff;border:1px solid #d3dce6;border-radius:8px;padding:14px">
+      <div style="font-size:12px;color:#6b7a89;font-weight:700;text-transform:uppercase">Шаг 3 · Дом (ИЖС)</div>
+      <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">3 200 ₽ разово</div>
+      <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">9 этапов строительства дома: фундамент, стены, кровля, инженерия.</p>
+      <a href="https://auth.robokassa.ru/merchant/Invoice/ZtmnLgEkrEamnkcsPNDGGg" target="_blank" rel="noopener" style="display:inline-block;background:#0f2a43;color:#fff;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 3 200 ₽</a>
+    </div>
+    <div style="background:#fff;border:1px solid #d3dce6;border-radius:8px;padding:14px">
+      <div style="font-size:12px;color:#6b7a89;font-weight:700;text-transform:uppercase">Шаг 4 · Очный выезд</div>
+      <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">от 5 000 ₽</div>
+      <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">Личный осмотр инженера (стаж 37 лет) с приборами в Москве и МО.</p>
+      <a href="mailto:rodgermin@mail.ru?subject=%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%20%D1%82%D0%B5%D1%85%D0%BD%D0%B0%D0%B4%D0%B7%D0%BE%D1%80%D0%B0" style="font-size:13.5px;font-weight:700;color:#0f2a43">rodgermin@mail.ru →</a>
+    </div>
+  </div>
+  <div style="font-size:13px;color:#6b7a89">Автор: Константин Молчанов, инженер-строитель (стаж 37 лет) · <a href="/kalkulyator-priemki-remonta.html">Калькулятор рисков приёмки</a> · Бот: <a href="https://t.me/svoy_tehnadzor_bot?start=free" target="_blank" rel="noopener">@svoy_tehnadzor_bot</a> · Канал: <a href="https://t.me/svoy_tehnadzor" target="_blank" rel="noopener">@svoy_tehnadzor</a></div>
+</section>
+
+  <h2 style="color:#0f2a43;font-size:22px">Частые вопросы</h2>
+<details class="cl-faq"><summary>Сохраняются ли мои отметки в чек-листе?</summary><p>Да. Отметки, статусы и заметки сохраняются в памяти вашего браузера (localStorage) на этом устройстве и остаются после закрытия страницы. Кнопка «Сбросить отметки» очищает их.</p></details>
+<details class="cl-faq"><summary>Как передать список дефектов бригаде?</summary><p>Отметьте пункты статусом «Дефект» — внизу страницы автоматически соберётся список дефектов. Нажмите «Скопировать текст для замечаний бригаде» и вставьте его в мессенджер или приложите к акту.</p></details>
+<details class="cl-faq"><summary>Можно ли распечатать чек-лист или сохранить в PDF?</summary><p>Да. Нажмите «Распечатать / сохранить в PDF» — страница переключится в печатный вид со статусами пунктов и списком дефектов, а в диалоге печати можно выбрать «Сохранить как PDF».</p></details>
+<details class="cl-faq"><summary>Что делать, если найдено много дефектов?</summary><p>Зафиксируйте каждый дефект на фото, внесите его в ведомость замечаний и не подписывайте акт без перечня дефектов. Полный комплект «Ремонт квартиры» за 750 ₽ включает 8 этапов контроля, 9 шаблонов актов и генератор претензии в боте @svoy_tehnadzor_bot.</p></details>
+
+  <div class="related">
+    <h2>Читайте также</h2>
+    <ul>
+      <li><a href="/kalkulyator-priemki-remonta.html">Калькулятор рисков приёмки ремонта и строительства ИЖС</a></li>
+      <li><a href="/chek-list-priemki-remonta/">Чек-лист приёмки ремонта квартиры: что проверить у подрядчика</a></li>
+      <li><a href="/priemka-mezhkomnatnyh-dverej-chek-list.html">Приёмка межкомнатных дверей после ремонта: 10 пунктов до оплаты</a></li>
+      <li><a href="/oshibki-elektriki-v-kvartire-pri-remonte.html">Ошибки электрики в квартире при ремонте: 12 дефектов до закрытия стен</a></li>
+      <li><a href="/articles/defektnyj-akt-priemki-kvartiry.html">Дефектный акт при приёмке квартиры</a></li>
+    </ul>
+  </div>
+<footer>
+  <a href="/">← На главную</a> · <a href="/kalkulyator-priemki-remonta.html">Калькулятор рисков</a> · <a href="/vse-stati.html">Все статьи</a> · <a href="/video/">Видео с объектов</a> · <a href="/pd.html">ПДн</a> · <a href="/soglasie.html">Согласие</a> · <a href="/oferta.html">Оферта</a>
+</footer>
+<script>
+(function(){
+  var KEY = 'svt_checklist_flat_v1';
+  var items = Array.prototype.slice.call(document.querySelectorAll('.cl-item'));
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+  function get(id){ return state[id] || {st:'none', note:''}; }
+  var labels = {ok:'Ок', defect:'Дефект', none:'не проверено'};
+  function render(){
+    var checked = 0, defects = [];
+    items.forEach(function(el){
+      var id = el.getAttribute('data-id'), s = get(id);
+      el.classList.toggle('is-ok', s.st === 'ok');
+      el.classList.toggle('is-defect', s.st === 'defect');
+      el.querySelector('[data-badge]').textContent = labels[s.st] || labels.none;
+      Array.prototype.forEach.call(el.querySelectorAll('.st'), function(b){
+        b.setAttribute('aria-pressed', b.getAttribute('data-st') === s.st ? 'true' : 'false');
+      });
+      var note = el.querySelector('.cl-note');
+      if (note.value !== (s.note || '')) note.value = s.note || '';
+      var title = el.querySelector('.cl-title').textContent.replace(/\s+/g,' ').trim().replace(/^\d+\.\s*/, '');
+      el.querySelector('[data-print]').textContent = 'Статус: ' + (labels[s.st] || labels.none) + (s.note ? ' · Заметка: ' + s.note : '');
+      if (s.st === 'ok' || s.st === 'defect') checked++;
+      if (s.st === 'defect') defects.push({title: title, sec: el.getAttribute('data-sec'), note: s.note || ''});
+    });
+    document.getElementById('progText').textContent = checked + ' / ' + items.length + ' проверено';
+    document.getElementById('defText').textContent = 'Дефектов: ' + defects.length;
+    document.getElementById('barFill').style.width = Math.round(checked / items.length * 100) + '%';
+    var bar = document.querySelector('.bar'); bar.setAttribute('aria-valuenow', checked);
+    var list = document.getElementById('defList');
+    list.innerHTML = '';
+    if (!defects.length) {
+      var li = document.createElement('li'); li.textContent = 'Пока дефектов не отмечено. Отмечайте пункты статусом «Дефект» — они появятся здесь.'; list.appendChild(li);
+    } else {
+      defects.forEach(function(d){
+        var li = document.createElement('li');
+        li.textContent = d.title + ' (' + d.sec + ')' + (d.note ? ' — ' + d.note : '');
+        list.appendChild(li);
+      });
+    }
+    var lines = ['Замечания по приёмке ремонта квартиры (' + new Date().toLocaleDateString('ru-RU') + '):'];
+    defects.forEach(function(d, i){ lines.push((i+1) + '. ' + d.title + ' — ' + d.sec + (d.note ? '. ' + d.note : '')); });
+    lines.push('Проверено пунктов: ' + checked + ' из ' + items.length + '. Прошу устранить замечания до подписания акта.');
+    lines.push('Чек-лист: https://svoy-tehnadzor.ru/chek-list-priemki-kvartiry-onlajn.html');
+    document.getElementById('defTextArea').value = defects.length ? lines.join('\n') : '';
+  }
+  items.forEach(function(el){
+    var id = el.getAttribute('data-id');
+    Array.prototype.forEach.call(el.querySelectorAll('.st'), function(b){
+      b.addEventListener('click', function(){
+        var s = get(id); s.st = b.getAttribute('data-st'); state[id] = s; save(); render();
+      });
+    });
+    el.querySelector('.cl-note').addEventListener('input', function(e){
+      var s = get(id); s.note = e.target.value; state[id] = s; save(); render();
+    });
+  });
+  document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    if (window.confirm('Сбросить все отметки и заметки чек-листа?')) { state = {}; save(); render(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.getElementById('defTextArea'); ta.style.display = 'block'; ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+    return ok;
+  }
+  document.getElementById('btnCopy').addEventListener('click', function(){
+    var text = document.getElementById('defTextArea').value;
+    var msg = document.getElementById('copyMsg');
+    if (!text) { msg.style.color = '#c62828'; msg.textContent = 'Сначала отметьте хотя бы один пункт как «Дефект».'; return; }
+    function done(ok){ msg.style.color = ok ? '#2e7d32' : '#c62828'; msg.textContent = ok ? 'Скопировано — вставьте в чат с бригадой.' : 'Не удалось скопировать автоматически — выделите текст ниже и скопируйте вручную.'; if (!ok) document.getElementById('defTextArea').style.display = 'block'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  });
+  render();
+})();
+</script>
+
+<style>
+.svt-mbar{display:none}
+@media(max-width:767px){
+  body{padding-bottom:68px}
+  .svt-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;background:#0f2a43;color:#fff;padding:10px 12px;gap:8px;align-items:center;justify-content:space-between;box-shadow:0 -2px 12px rgba(0,0,0,.18)}
+  .svt-mbar a{text-decoration:none;font-weight:700;font-size:13.5px;border-radius:6px;padding:9px 12px;text-align:center;flex:1}
+  .svt-mbar .mb-free{background:#183d5f;color:#fff;border:1px solid #355d83}
+  .svt-mbar .mb-buy{background:#e8862d;color:#182430}
+}
+</style>
+<div class="svt-mbar" role="region" aria-label="Быстрый переход к чек-листам">
+  <a class="mb-free" href="https://t.me/svoy_tehnadzor_bot?start=free" target="_blank" rel="noopener">3 чек-листа бесплатно</a>
+  <a class="mb-buy" href="https://auth.robokassa.ru/merchant/Invoice/KffHBPBZm0-1Zrts_XIdyA" target="_blank" rel="noopener">Полный комплект · 750 ₽</a>
+</div>
+
+<script src="https://svoy-tehnadzor.ru/svt-hit.js" defer></script>
+</body>
+</html>
+
