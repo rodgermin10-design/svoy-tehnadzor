@@ -265,4 +265,29 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://svoy-tehnadzor.ru/video/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url>
+    <loc>https://svoy-tehnadzor.ru/skolko-stoit-tehnadzor-remonta-kvartiry.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://svoy-tehnadzor.ru/oshibki-elektriki-v-kvartire-pri-remonte.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://svoy-tehnadzor.ru/priemka-doma-iz-gazobetona-chek-list.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://svoy-tehnadzor.ru/soglasie.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://svoy-tehnadzor.ru/unsubscribe.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <priority>0.3</priority>
+  </url>
 </urlset>
