@@ -2,6 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<!--svt-browser-security-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://svoy-tehnadzor.ru https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://stat.svoy-tehnadzor.ru https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.kz https://mc.yandex.uz https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; font-src 'self'; connect-src 'self' https://stat.svoy-tehnadzor.ru https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.google.com https://stats.g.doubleclick.net https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.kz https://mc.yandex.uz https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://www.googletagmanager.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com; worker-src 'self' blob:; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Чек-лист приёмки квартиры онлайн: 25 пунктов с прогрессом и печатью — Свой технадзор</title>
 <meta name="description" content="Интерактивный чек-лист приёмки ремонта квартиры: 25 пунктов по 5 разделам, статусы «Ок / Дефект», прогресс, автосписок дефектов для бригады, сохранение в браузере, печать и PDF. Бесплатно.">
@@ -502,11 +506,38 @@
 <script>
 (function(){
   var KEY = 'svt_checklist_flat_v1';
+  var NOTE_MAX = 200;
+  var ALLOWED_ST = {ok:1, defect:1, none:1};
   var items = Array.prototype.slice.call(document.querySelectorAll('.cl-item'));
+  var knownIds = {};
+  items.forEach(function(el){ knownIds[el.getAttribute('data-id')] = 1; });
+  function sanitizeNote(value){
+    return String(value == null ? '' : value)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .slice(0, NOTE_MAX);
+  }
+  function sanitizeStatus(value){
+    return ALLOWED_ST[value] ? value : 'none';
+  }
+  function sanitizeState(raw){
+    var clean = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+    Object.keys(raw).forEach(function(id){
+      if (!knownIds[id]) return;
+      var entry = raw[id];
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return;
+      clean[id] = { st: sanitizeStatus(entry.st), note: sanitizeNote(entry.note) };
+    });
+    return clean;
+  }
   var state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { state = {}; }
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
-  function get(id){ return state[id] || {st:'none', note:''}; }
+  try { state = sanitizeState(JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(sanitizeState(state))); } catch(e) {} }
+  function get(id){
+    var current = state[id];
+    if (!current || typeof current !== 'object') return {st:'none', note:''};
+    return { st: sanitizeStatus(current.st), note: sanitizeNote(current.note) };
+  }
   var labels = {ok:'Ок', defect:'Дефект', none:'не проверено'};
   function render(){
     var checked = 0, defects = [];
@@ -550,11 +581,11 @@
     var id = el.getAttribute('data-id');
     Array.prototype.forEach.call(el.querySelectorAll('.st'), function(b){
       b.addEventListener('click', function(){
-        var s = get(id); s.st = b.getAttribute('data-st'); state[id] = s; save(); render();
+        var s = get(id); s.st = sanitizeStatus(b.getAttribute('data-st')); state[id] = s; save(); render();
       });
     });
     el.querySelector('.cl-note').addEventListener('input', function(e){
-      var s = get(id); s.note = e.target.value; state[id] = s; save(); render();
+      var s = get(id); s.note = sanitizeNote(e.target.value); if (e.target.value !== s.note) e.target.value = s.note; state[id] = s; save(); render();
     });
   });
   document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });

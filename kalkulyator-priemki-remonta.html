@@ -2,6 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<!--svt-browser-security-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' https://svoy-tehnadzor.ru https://www.googletagmanager.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://stat.svoy-tehnadzor.ru https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.kz https://mc.yandex.uz https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; media-src 'self'; font-src 'self'; connect-src 'self' https://stat.svoy-tehnadzor.ru https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.google.com https://stats.g.doubleclick.net https://mc.yandex.ru https://mc.yandex.com https://mc.yandex.by https://mc.yandex.kz https://mc.yandex.uz https://mc.webvisor.com https://mc.webvisor.org wss://mc.yandex.ru wss://mc.yandex.com wss://mc.webvisor.com wss://mc.webvisor.org; frame-src blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com https://mc.webvisor.org https://www.googletagmanager.com; child-src blob: https://mc.yandex.ru https://mc.yandex.com https://mc.webvisor.com; worker-src 'self' blob:; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Калькулятор рисков приёмки ремонта и строительства — Свой технадзор</title>
 <meta name="description" content="Рассчитайте ориентировочный риск переделок на текущем этапе ремонта квартиры или строительства дома ИЖС, получите 3 пункта проверки и нужный чек-лист в Telegram.">
@@ -34,6 +38,7 @@
   .area-row{display:flex;gap:12px;align-items:center;}
   .area-row input[type=range]{flex:1;accent-color:var(--amber);}
   .area-row input[type=number]{width:86px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:15px;font-weight:700;color:var(--navy);}
+  .area-hint{margin:8px 0 0;font-size:12.5px;color:var(--muted);}
   select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14.5px;color:var(--navy);background:#fff;}
   .res-box{background:linear-gradient(135deg,#0f2a43 0%,#183d5f 100%);color:#fff;border-radius:12px;padding:20px;margin-bottom:16px;}
   .res-lbl{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:#f5a95c;font-weight:700;}
@@ -87,8 +92,9 @@
         <label for="areaRange">2. Площадь объекта (м²): <span id="areaVal">65</span> м²</label>
         <div class="area-row">
           <input type="range" id="areaRange" min="25" max="300" step="5" value="65">
-          <input type="number" id="areaNum" min="25" max="300" value="65">
+          <input type="number" id="areaNum" min="25" max="300" step="1" inputmode="numeric" value="65" aria-describedby="areaHint">
         </div>
+        <p id="areaHint" class="area-hint">Допустимая площадь: целое число от 25 до 300 м². Пустые и нечисловые значения не участвуют в расчёте.</p>
       </div>
 
       <div class="field" style="margin-bottom:0">
@@ -274,17 +280,62 @@
   function fmt(n){ return Math.round(n / 1000) * 1000; }
   function rub(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
 
-  function update(){
-    var area = Math.max(25, Math.min(300, parseInt(num.value, 10) || 65));
+  var AREA_MIN = 25, AREA_MAX = 300, AREA_DEFAULT = 65;
+  var lastArea = AREA_DEFAULT;
+
+  function parseArea(raw){
+    if (raw === null || raw === undefined) return null;
+    var text = String(raw).trim().replace(",", ".");
+    if (!text) return null;
+    if (!/^-?\d+(\.\d+)?$/.test(text)) return null;
+    var n = Number(text);
+    if (!isFinite(n)) return null;
+    return Math.round(n);
+  }
+  function clampArea(n){
+    if (n === null) return lastArea;
+    if (n < AREA_MIN) return AREA_MIN;
+    if (n > AREA_MAX) return AREA_MAX;
+    return n;
+  }
+  function currentArea(syncFields){
+    var parsed = parseArea(num.value);
+    var area = clampArea(parsed);
+    lastArea = area;
+    if (syncFields) {
+      num.value = String(area);
+      range.value = String(area);
+    } else if (parsed !== null) {
+      range.value = String(area);
+    }
+    return area;
+  }
+  function safeObj(){
+    return OBJ[curObj] || OBJ.novostroy;
+  }
+  function safeStage(){
+    return STAGES[stageSel.value] || STAGES.zastrojschik;
+  }
+  function renderChecks(list){
+    checksList.textContent = "";
+    (list || []).forEach(function(c){
+      var li = document.createElement("li");
+      li.textContent = c;
+      checksList.appendChild(li);
+    });
+  }
+
+  function update(syncFields){
+    var area = currentArea(!!syncFields);
     areaVal.textContent = area;
-    var o = OBJ[curObj];
-    var st = STAGES[stageSel.value];
+    var o = safeObj();
+    var st = safeStage();
     var lo = fmt(area * st.minRate * o.k);
     var hi = fmt(area * st.maxRate * o.k);
     riskOut.textContent = rub(lo) + " – " + rub(hi);
     formulaOut.textContent = "Формула: " + area + " м² × (" + st.minRate + "–" + st.maxRate + " ₽/м² по этапу «" + st.label + "») × " + o.k + " («" + o.name + "»)";
 
-    checksList.innerHTML = st.checks.map(function(c){ return "<li>" + c + "</li>"; }).join("");
+    renderChecks(st.checks);
 
     var startParam = (curObj === "izhs" && stageSel.value !== "elektrika" && stageSel.value !== "santehnika" && stageSel.value !== "styazhka") ? "buy-house" : st.start;
     var ctaLabel = (startParam === "buy-house") ? "Открыть комплект «Дом (ИЖС)» (3 200 ₽) →" : st.ctaText;
@@ -296,17 +347,24 @@
 
   document.querySelectorAll("#objChips .chip").forEach(function(btn){
     btn.addEventListener("click", function(){
+      var next = btn.getAttribute("data-obj");
+      if (!OBJ[next]) return;
       document.querySelectorAll("#objChips .chip").forEach(function(b){ b.classList.remove("active"); });
       btn.classList.add("active");
-      curObj = btn.getAttribute("data-obj");
+      curObj = next;
       if (curObj === "izhs") stageSel.value = "izhs_box";
-      update();
+      update(true);
     });
   });
-  range.addEventListener("input", function(){ num.value = range.value; update(); });
-  num.addEventListener("input", function(){ range.value = num.value; update(); });
-  stageSel.addEventListener("change", update);
-  update();
+  range.addEventListener("input", function(){ num.value = range.value; update(true); });
+  num.addEventListener("input", function(){ update(false); });
+  num.addEventListener("change", function(){ update(true); });
+  num.addEventListener("blur", function(){ update(true); });
+  stageSel.addEventListener("change", function(){
+    if (!STAGES[stageSel.value]) stageSel.value = "zastrojschik";
+    update(true);
+  });
+  update(true);
 })();
 </script>
 
