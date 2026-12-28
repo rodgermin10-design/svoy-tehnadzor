@@ -87,8 +87,8 @@
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('robokassa') !== -1) {
-      send('buy_click', {price: h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 ? 3200 : 750, page: location.pathname});
+    if (h.indexOf('robokassa') !== -1 || h.indexOf('t.me/svoy_tehnadzor_bot?start=buy') !== -1) {
+      send('buy_click', {price: (h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 || h.indexOf('start=buy-house') !== -1) ? 3200 : 750, page: location.pathname});
     } else if (h.indexOf('t.me/svoy_tehnadzor_bot') !== -1) {
       send('bot_click', {page: location.pathname});
     }

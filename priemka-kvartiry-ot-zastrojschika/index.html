@@ -233,7 +233,7 @@
     <li>Если всё в порядке — тоже результат: акт с фото и датой, платите бригаде без спора</li>
   </ul>
   <div class="svt-btns">
-    <a class="svt-btn" href="https://auth.robokassa.ru/merchant/Invoice/KffHBPBZm0-1Zrts_XIdyA" target="_blank" rel="noopener">Купить комплект — 750 ₽</a>
+    <a class="svt-btn" href="https://t.me/svoy_tehnadzor_bot?start=buy" target="_blank" rel="noopener">Купить комплект — 750 ₽</a>
     <a class="svt-btn svt-btn2" href="https://t.me/svoy_tehnadzor_bot" target="_blank" rel="noopener">Открыть бота, посмотреть бесплатно</a>
   </div>
   <p class="svt-note">Оплата картой или СБП через Robokassa, чек приходит сразу. ИНН 771911783104 (самозанятый), оферта на сайте, 5 дней на возврат, если не пригодится.</p>
@@ -251,8 +251,8 @@
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (!a) return;
     var h = a.getAttribute('href') || '';
-    if (h.indexOf('robokassa') !== -1) {
-      send('buy_click', {price: h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 ? 3200 : 750, page: location.pathname});
+    if (h.indexOf('robokassa') !== -1 || h.indexOf('t.me/svoy_tehnadzor_bot?start=buy') !== -1) {
+      send('buy_click', {price: (h.indexOf('ZtmnLgEkrEamnkcsPNDGGg') !== -1 || h.indexOf('start=buy-house') !== -1) ? 3200 : 750, page: location.pathname});
     } else if (h.indexOf('t.me/svoy_tehnadzor_bot') !== -1) {
       send('bot_click', {page: location.pathname});
     }
@@ -287,13 +287,13 @@
       <div style="font-size:12px;color:#e8862d;font-weight:700;text-transform:uppercase">Шаг 2 · Квартира</div>
       <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">750 ₽ разово</div>
       <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">Все 8 этапов ремонта квартиры, 9 шаблонов актов и генератор претензии в Telegram.</p>
-      <a href="https://auth.robokassa.ru/merchant/Invoice/KffHBPBZm0-1Zrts_XIdyA" target="_blank" rel="noopener" style="display:inline-block;background:#e8862d;color:#182430;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 750 ₽</a>
+      <a href="https://t.me/svoy_tehnadzor_bot?start=buy" target="_blank" rel="noopener" style="display:inline-block;background:#e8862d;color:#182430;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 750 ₽</a>
     </div>
     <div style="background:#fff;border:1px solid #d3dce6;border-radius:8px;padding:14px">
       <div style="font-size:12px;color:#6b7a89;font-weight:700;text-transform:uppercase">Шаг 3 · Дом (ИЖС)</div>
       <div style="font-size:17px;font-weight:800;color:#0f2a43;margin:4px 0">3 200 ₽ разово</div>
       <p style="font-size:13.5px;margin:6px 0 10px;color:#33445a">9 этапов строительства дома: от фундамента и коробки до кровли и инженерии.</p>
-      <a href="https://auth.robokassa.ru/merchant/Invoice/ZtmnLgEkrEamnkcsPNDGGg" target="_blank" rel="noopener" style="display:inline-block;background:#0f2a43;color:#fff;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 3 200 ₽</a>
+      <a href="https://t.me/svoy_tehnadzor_bot?start=buy-house" target="_blank" rel="noopener" style="display:inline-block;background:#0f2a43;color:#fff;font-weight:700;padding:8px 14px;border-radius:6px;text-decoration:none;font-size:13.5px">Купить за 3 200 ₽</a>
     </div>
     <div style="background:#fff;border:1px solid #d3dce6;border-radius:8px;padding:14px">
       <div style="font-size:12px;color:#6b7a89;font-weight:700;text-transform:uppercase">Шаг 4 · Очный выезд</div>
