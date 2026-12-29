@@ -5,7 +5,7 @@
     <link>https://svoy-tehnadzor.ru/</link>
     <description>Практика технадзора: что проверять до оплаты, как фиксировать скрытые работы, какие документы требовать от подрядчика.</description>
     <language>ru-RU</language>
-    <lastBuildDate>Fri, 25 Dec 2026 16:30:00 +0300</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:45:00 +0300</lastBuildDate>
     <item>
       <title>Приёмка ламината после укладки: чек-лист до и после монтажа плинтуса</title>
       <link>https://svoy-tehnadzor.ru/priemka-laminata-chek-list.html</link>
@@ -383,6 +383,24 @@
       <guid isPermaLink="true">https://svoy-tehnadzor.ru/articles/kontrol-armirovaniya.html</guid>
       <description>Как контролировать армирование до заливки бетона: защитный слой по СП 63.13330, шаг стержней, класс арматуры, фиксация в акте скрытых работ.</description>
       <pubDate>Fri, 04 Dec 2026 15:06:02 +0300</pubDate>
+    </item>
+    <item>
+      <title>Что такое технический надзор: определение, функции, когда нужен</title>
+      <link>https://svoy-tehnadzor.ru/articles/chto-takoe-tehnadzor.html</link>
+      <guid isPermaLink="true">https://svoy-tehnadzor.ru/articles/chto-takoe-tehnadzor.html</guid>
+      <description>Технический надзор — это независимый контроль строительства или ремонта. Когда нужен технадзор, чем отличается от авторского надзора, сколько стоит, как выбрать технадзорщика.</description>
+    </item>
+    <item>
+      <title>Дефектный акт при приёмке квартиры: как составить правильно</title>
+      <link>https://svoy-tehnadzor.ru/articles/defektnyj-akt-priemki-kvartiry.html</link>
+      <guid isPermaLink="true">https://svoy-tehnadzor.ru/articles/defektnyj-akt-priemki-kvartiry.html</guid>
+      <description>Дефектный акт при приёмке квартиры и после ремонта: какие дефекты фиксировать, как описывать, какие формулировки заставляют подрядчика устранить недостатки.</description>
+    </item>
+    <item>
+      <title>Гидроизоляция ванной и санузла: приёмка и контроль скрытых работ</title>
+      <link>https://svoy-tehnadzor.ru/articles/gidroizolyaciya-vannoj.html</link>
+      <guid isPermaLink="true">https://svoy-tehnadzor.ru/articles/gidroizolyaciya-vannoj.html</guid>
+      <description>Как принять гидроизоляцию ванной и санузла по СП 71.13330: материалы, допуски, проверка целостности, тест на протечку, акт скрытых работ.</description>
     </item>
   </channel>
 </rss>
